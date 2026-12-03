@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Sign up · TrackFlow{% endblock %}
+{% block guest %}<div class="gate"><section class="pitch"><b class="brand">TrackFlow</b>
+<h1>Start with a clean ledger.</h1><p>Seven categories are ready the moment you sign up. Change them any time.</p>
+<ul><li><i>🏠</i>Rent<b>₹9,000</b></li><li><i>🛍️</i>Shopping<b>₹2,300</b></li><li><i>💊</i>Health<b>₹420</b></li></ul></section>
+<section class="form-side"><form method="post" class="authform"><h2>Create your account</h2>{% csrf_token %}
+{{ form.non_field_errors }}
+<label>Username{{ form.username }}{{ form.username.errors }}</label>
+<label>Password{{ form.password1 }}{{ form.password1.errors }}</label>
+<label>Confirm password{{ form.password2 }}{{ form.password2.errors }}</label>
+<button class="btn">Create account</button><p class="alt">Have an account? <a href="{% url 'login' %}">Log in</a></p></form></section></div>{% endblock %}

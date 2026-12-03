@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% load money %}{% block content %}
+<header class="page"><h1>Delete this expense?</h1></header>
+<div class="panel narrow">{% include 'tracker/_row.html' with e=e %}<form method="post" class="acts">{% csrf_token %}
+<button class="btn danger">Delete</button><a class="btn ghost" href="{% url 'expenses' %}">Keep it</a></form></div>{% endblock %}

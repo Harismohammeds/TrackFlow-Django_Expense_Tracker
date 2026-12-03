@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% load money %}{% block title %}Categories · TrackFlow{% endblock %}
+{% block content %}
+<header class="page"><div><h1>Categories and budgets</h1><p class="muted">Set a monthly limit overall and per category. Leave a box empty for no limit.</p></div></header>
+<div class="split"><form method="post" class="list">{% csrf_token %}
+<div class="row"><span class="dot" style="--c:#8B6FE8">🎯</span><div class="what"><b>Overall monthly budget</b><small>Across all categories</small></div>
+<input class="bud" type="number" name="overall" min="0" step="1" value="{{ setting.monthly_budget|default_if_none:''|floatformat:'-2' }}" placeholder="No limit" aria-label="Overall monthly budget">
+<button class="btn" name="save_budgets" value="1">Save budgets</button></div>
+{% for c in cats %}<div class="row"><span class="dot" style="--c:{{ c.color }}">{{ c.icon }}</span>
+<div class="what"><b>{{ c.name }}</b><small>{{ c.n }} expense{{ c.n|pluralize }}, {{ c.spent|default:0|money }} in total</small></div>
+<input class="bud" type="number" name="b{{ c.id }}" min="0" step="1" value="{{ c.budget|default_if_none:''|floatformat:'-2' }}" placeholder="No limit" aria-label="Monthly budget for {{ c.name }}">
+<button class="link" formaction="{% url 'category_delete' c.pk %}" formnovalidate onclick="return confirm('Delete {{ c.name|escapejs }}?')">Delete</button></div>{% endfor %}</form>
+<form method="post" class="panel catform"><h2>New category</h2>{% csrf_token %}{{ form.non_field_errors }}
+<label>Emoji{{ form.icon }}{{ form.icon.errors }}</label><label>Name{{ form.name }}{{ form.name.errors }}</label><label>Colour{{ form.color }}</label>
+<button class="btn">Add category</button></form></div>{% endblock %}

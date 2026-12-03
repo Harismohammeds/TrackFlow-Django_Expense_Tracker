@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% load money %}{% block title %}Overview · TrackFlow{% endblock %}
+{% block content %}
+<div class="ranges">{% for k,l in ranges %}<a href="?range={{ k }}" class="{% if rng == k %}on{% endif %}">{{ l }}</a>{% endfor %}</div>
+<section class="hero">
+{% if count %}<div class="ring"><canvas id="ring"></canvas><div class="ring-mid"><b>{{ count }}</b><span>{{ count|pluralize:"entry,entries" }}</span></div></div>{% endif %}
+<div class="hero-text"><h1>{{ total|money }}</h1>
+<p class="lead">{{ label }}. {{ note }}</p>
+{% if budget %}<div class="budget {% if pct > 100 %}over{% endif %}"><div class="bar"><i style="width:{{ bar }}%"></i></div><small>{{ pct }}% of {{ budget|money }} budget used{% if pct > 100 %}{% endif %}</small></div>{% elif rng == 'month' %}<a class="setb" href="{% url 'categories' %}">Set a monthly budget</a>{% endif %}
+{% if count or income %}<dl class="facts"><div><dt>Average per day</dt><dd>{{ avg|money }}</dd></div>
+{% if biggest %}<div><dt>Biggest expense</dt><dd>{{ biggest.amount|money }}<small>{{ biggest.note|default:biggest.category.name }}</small></dd></div>{% endif %}
+{% if by_cat %}<div><dt>Top category</dt><dd>{{ by_cat.0.category__icon }} {{ by_cat.0.category__name }}<small>{{ by_cat.0.t|money }}</small></dd></div>{% endif %}
+{% if income %}<div><dt>Income</dt><dd>{{ income|money }}</dd></div><div><dt>Saved</dt><dd>{{ saved|money }}</dd></div>{% endif %}</dl>
+<ul class="legend">{% for c in by_cat %}<li><i style="background:{{ c.category__color }}"></i>{{ c.category__name }}<b>{{ c.t|money }}</b></li>{% endfor %}</ul>
+{% else %}<div class="empty"><p>Nothing logged for this period yet.</p><a class="btn" href="{% url 'expense_add' %}">Add an expense</a></div>{% endif %}
+</div></section>
+<section class="split"><div class="panel"><h2>Last 6 months</h2><div class="bars"><canvas id="trend"></canvas></div></div>
+<div class="panel"><div class="head"><h2>Recent</h2><a href="{% url 'expenses' %}">See all</a></div>
+{% for e in recent %}{% include 'tracker/_row.html' %}{% empty %}<p class="muted">Your latest expenses will show up here.</p>{% endfor %}</div></section>
+{{ ring|json_script:"ring-data" }}{{ trend|json_script:"trend-data" }}
+{% endblock %}

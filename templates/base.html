@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tf-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<title>{% block title %}TrackFlow{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script defer src="{% static 'js/app.js' %}"></script></head>
+<body>
+{% if user.is_authenticated %}
+<div class="app">
+<aside class="side"><a class="brand" href="{% url 'dashboard' %}">TrackFlow</a>
+{% with n=request.resolver_match.url_name %}
+<nav><a href="{% url 'dashboard' %}" class="{% if n == 'dashboard' %}on{% endif %}"><i>📊</i><span>Overview</span></a>
+<a href="{% url 'expenses' %}" class="{% if n == 'expenses' %}on{% endif %}"><i>🧾</i><span>Expenses</span></a>
+<a href="{% url 'income' %}" class="{% if n == 'income' %}on{% endif %}"><i>💰</i><span>Income</span></a>
+<a href="{% url 'categories' %}" class="{% if n == 'categories' %}on{% endif %}"><i>🏷️</i><span>Categories</span></a>
+<a href="{% url 'expense_add' %}" class="add"><i>＋</i><span>Add expense</span></a></nav>{% endwith %}
+<form class="out" method="post" action="{% url 'logout' %}">{% csrf_token %}<small>{{ user.username }}</small><button>Log out</button></form>
+</aside>
+<main>{% block content %}{% endblock %}</main></div>
+<dialog id="confirm"><form method="post">{% csrf_token %}<h3>Delete <span data-what></span>?</h3><p>This can't be undone.</p>
+<div class="acts"><button class="btn ghost" formmethod="dialog" formnovalidate>Keep it</button><button class="btn danger">Delete</button></div></form></dialog>
+{% else %}{% block guest %}{% endblock %}{% endif %}
+<button type="button" id="theme" class="fab" aria-label="Switch between dark and light mode"></button>
+<div class="toasts">{% for m in messages %}<div class="toast {{ m.tags }}">{{ m }}</div>{% endfor %}</div>
+</body></html>

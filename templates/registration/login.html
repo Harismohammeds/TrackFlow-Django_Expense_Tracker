@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Log in · TrackFlow{% endblock %}
+{% block guest %}<div class="gate"><section class="pitch"><b class="brand">TrackFlow</b>
+<h1>Know where your money went.</h1><p>Log a spend in five seconds. See the month take shape.</p>
+<ul><li><i>🍜</i>Lunch<b>₹180</b></li><li><i>🚌</i>Bus pass<b>₹650</b></li><li><i>💡</i>Electricity<b>₹1,240</b></li></ul></section>
+<section class="form-side"><form method="post" class="authform"><h2>Log in</h2>{% csrf_token %}
+{{ form.non_field_errors }}<label>Username{{ form.username }}</label><label>Password{{ form.password }}</label>
+<button class="btn">Log in</button><p class="alt">New here? <a href="{% url 'register' %}">Create an account</a></p></form></section></div>{% endblock %}

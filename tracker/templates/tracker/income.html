@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% load money %}{% block title %}Income · TrackFlow{% endblock %}
+{% block content %}
+<header class="page"><div><h1>Income</h1><p class="muted">{{ month|money }} received this month.</p></div></header>
+<div class="split"><div class="list">{% for i in items %}<div class="row"><span class="dot" style="--c:#3E9B63">💰</span>
+<div class="what"><b>{{ i.source }}</b><small>{{ i.date|date:"j M Y" }}</small></div><strong class="amt gain">+{{ i.amount|money }}</strong>
+<form method="post" action="{% url 'income_delete' i.pk %}" class="ops">{% csrf_token %}<button class="link">Delete</button></form></div>
+{% empty %}<div class="empty"><p>No income logged yet. Add your salary to see how much you save each month.</p></div>{% endfor %}</div>
+<form method="post" class="panel catform"><h2>Add income</h2>{% csrf_token %}{{ form.non_field_errors }}
+<label>Amount{{ form.amount }}{{ form.amount.errors }}</label><label>Source{{ form.source }}{{ form.source.errors }}</label><label>Date{{ form.date }}{{ form.date.errors }}</label>
+<button class="btn">Add income</button></form></div>{% endblock %}

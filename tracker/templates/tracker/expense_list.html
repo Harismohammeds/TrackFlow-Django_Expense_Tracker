@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% load money %}{% block title %}Expenses · TrackFlow{% endblock %}
+{% block content %}
+<header class="page"><div><h1>Expenses</h1><p class="muted">{{ count }} expense{{ count|pluralize }} totalling {{ total|money }}{% if filtered %} for this filter{% endif %}.</p></div>
+<div class="acts"><a class="btn ghost" href="{% url 'export_csv' %}?{{ qs }}">Export CSV</a><a class="btn" href="{% url 'expense_add' %}">Add expense</a></div></header>
+<form class="filters" method="get"><input type="search" name="q" value="{{ request.GET.q }}" placeholder="Search notes or categories">
+<select name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.id }}" {% if selected == c.id|stringformat:"s" %}selected{% endif %}>{{ c.icon }} {{ c.name }}</option>{% endfor %}</select>
+<input type="date" name="from" value="{{ request.GET.from }}" aria-label="From date"><input type="date" name="to" value="{{ request.GET.to }}" aria-label="To date">
+<button class="btn">Filter</button>{% if filtered %}<a class="btn ghost" href="{% url 'expenses' %}">Clear</a>{% endif %}</form>
+<div class="list">{% for e in page %}{% ifchanged e.date %}<h3 class="day">{{ e.date|date:"l, j F" }}</h3>{% endifchanged %}{% include 'tracker/_row.html' with actions=True %}
+{% empty %}<div class="empty"><p>{% if filtered %}No expenses match these filters. Try widening the dates or clearing the search.{% else %}No expenses yet. Add one to get started.{% endif %}</p></div>{% endfor %}</div>
+{% if page.paginator.num_pages > 1 %}<nav class="pager">{% if page.has_previous %}<a class="btn ghost" href="?{{ qs }}&page={{ page.previous_page_number }}">Newer</a>{% endif %}
+<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn ghost" href="?{{ qs }}&page={{ page.next_page_number }}">Older</a>{% endif %}</nav>{% endif %}
+{% endblock %}

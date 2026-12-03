@@ -1,0 +1,5 @@
+{% load money %}<div class="row"><span class="dot" style="--c:{{ e.category.color }}">{{ e.category.icon }}</span>
+<div class="what"><b>{{ e.note|default:e.category.name }}</b><small>{{ e.category.name }}{% if not actions %}, {{ e.date|date:"j M" }}{% endif %}</small></div>
+<strong class="amt">{{ e.amount|money }}</strong>
+{% if actions %}<div class="ops"><a href="{% url 'expense_edit' e.pk %}">Edit</a>
+<a href="{% url 'expense_delete' e.pk %}" data-delete="{{ e.amount|money }} {{ e.category.name }}">Delete</a></div>{% endif %}</div>

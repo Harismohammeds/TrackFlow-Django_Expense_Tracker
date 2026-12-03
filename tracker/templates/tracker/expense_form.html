@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}{% if editing %}Edit{% else %}Add{% endif %} expense · TrackFlow{% endblock %}
+{% block content %}
+<header class="page"><h1>{% if editing %}Edit expense{% else %}Add expense{% endif %}</h1></header>
+<form method="post" class="entry">{% csrf_token %}{{ form.non_field_errors }}
+<div class="amount"><span>₹</span>{{ form.amount }}</div>{{ form.amount.errors }}
+<fieldset><legend>Category</legend><div class="chips">{% for c in categories %}
+<span><input type="radio" name="category" id="c{{ c.id }}" value="{{ c.id }}" {% if form.category.value|stringformat:"s" == c.id|stringformat:"s" %}checked{% endif %} required>
+<label for="c{{ c.id }}" style="--c:{{ c.color }}">{{ c.icon }} {{ c.name }}</label></span>{% endfor %}</div>{{ form.category.errors }}</fieldset>
+<div class="two"><label>Date{{ form.date }}{{ form.date.errors }}</label><label>Note{{ form.note }}{{ form.note.errors }}</label></div>
+<div class="acts"><button class="btn">{% if editing %}Save changes{% else %}Add expense{% endif %}</button><a class="btn ghost" href="{% url 'expenses' %}">Cancel</a></div></form>
+{% endblock %}
